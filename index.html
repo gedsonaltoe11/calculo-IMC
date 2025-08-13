@@ -1,0 +1,86 @@
+<!-- ===== Calculadora de IMC ===== -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de IMC</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f4ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .card {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 300px;
+    width: 100%;
+  }
+  h1 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+  button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #4c6ef5;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #364fc7;
+  }
+  p {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Calculadora de IMC</h1>
+    <input type="number" id="peso" placeholder="Peso (kg)" step="0.1">
+    <input type="number" id="altura" placeholder="Altura (m)" step="0.01">
+    <button onclick="calcularIMC()">Calcular</button>
+    <p id="resultado"></p>
+  </div>
+<script>
+function calcularIMC(){
+  const peso = parseFloat(document.getElementById('peso').value);
+  const altura = parseFloat(document.getElementById('altura').value);
+  if(!peso || !altura){
+    document.getElementById('resultado').innerText = 'Preencha todos os campos';
+    return;
+  }
+  const imc = peso / (altura * altura);
+  let classificacao = '';
+  if(imc < 18.5) classificacao = 'Abaixo do peso';
+  else if(imc < 25) classificacao = 'Peso normal';
+  else if(imc < 30) classificacao = 'Sobrepeso';
+  else classificacao = 'Obesidade';
+  document.getElementById('resultado').innerText = `IMC: ${imc.toFixed(2)} - ${classificacao}`;
+}
+</script>
+</body>
+</html>
+
